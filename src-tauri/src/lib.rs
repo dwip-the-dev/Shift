@@ -201,6 +201,7 @@ async fn load_setting(app: tauri::AppHandle, key: String) -> Result<Option<serde
     Ok(store.get(&key))
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
