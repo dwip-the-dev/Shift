@@ -1,0 +1,32 @@
+name: Build Mobile (Expo)
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mobile/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - name: Build Android (EAS local)
+        run: npx expo prebuild --platform android && cd android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shift-mobile-android
+          path: mobile/android/app/build/outputs/**/*.apk
