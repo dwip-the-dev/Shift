@@ -281,30 +281,34 @@ pub fn run() {
                 }
             })?;
 
-            let state = app.state::<AppState>();
-            let engine_for_clip = state.engine.clone();
-            std::thread::spawn(move || {
-                let mut cb = match arboard::Clipboard::new() {
-                    Ok(c) => c,
-                    Err(_) => return,
-                };
-                let mut last = String::new();
-                loop {
-                    if let Ok(text) = cb.get_text() {
-                        if text != last && !text.is_empty() {
-                            last = text.clone();
-                            let eng = engine_for_clip.clone();
-                            tauri::async_runtime::spawn(async move {
-                                use shift_core::protocol::{Message, MessageType};
-                                eng.enqueue(Message::new(MessageType::Clipboard { text })).await;
-                            });
+            #[cfg(desktop)]
+            {
+                let state = app.state::<AppState>();
+                let engine_for_clip = state.engine.clone();
+                std::thread::spawn(move || {
+                    let mut cb = match arboard::Clipboard::new() {
+                        Ok(c) => c,
+                        Err(_) => return,
+                    };
+                    let mut last = String::new();
+                    loop {
+                        if let Ok(text) = cb.get_text() {
+                            if text != last && !text.is_empty() {
+                                last = text.clone();
+                                let eng = engine_for_clip.clone();
+                                tauri::async_runtime::spawn(async move {
+                                    use shift_core::protocol::{Message, MessageType};
+                                    eng.enqueue(Message::new(MessageType::Clipboard { text })).await;
+                                });
+                            }
                         }
+                        std::thread::sleep(std::time::Duration::from_millis(500));
                     }
-                    std::thread::sleep(std::time::Duration::from_millis(500));
-                }
-            });
+                });
+            }
 
             // Seed a demo device
+            let state = app.state::<AppState>();
             let engine = state.engine.clone();
             tauri::async_runtime::spawn(async move {
                 let mut dev = Device::new("Pixel 8 Pro".to_string(), DeviceKind::Phone);
