@@ -3264,7 +3264,7 @@ dependencies = [
 
 [[package]]
 name = "shift"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "arboard",
  "serde",
@@ -3286,7 +3286,7 @@ dependencies = [
 
 [[package]]
 name = "shift-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "mdns-sd",
  "rand 0.8.8",

@@ -281,7 +281,7 @@ pub fn run() {
                 }
             })?;
 
-            #[cfg(desktop)]
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
             {
                 let state = app.state::<AppState>();
                 let engine_for_clip = state.engine.clone();

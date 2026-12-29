@@ -32,7 +32,7 @@ shift-core = { path = "../core" }
 tokio = { version = "1", features = ["rt", "macros", "sync"] }
 tracing = "0.1"
 uuid = { version = "1", features = ["v4"] }
-[target.'cfg(desktop)'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
 arboard = "3"
 
 
