@@ -21,6 +21,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: android-actions/setup-android@v3
+      - name: Accept licenses
+        run: yes | sdkmanager --licenses || true
       - run: cd mobile && bun install
       - name: Build Android (EAS local)
         run: cd mobile && bunx expo prebuild --platform android && cd android && ./gradlew assembleRelease
