@@ -41,7 +41,6 @@ pub struct AppState {
     pub engine: Arc<SyncEngine>,
 }
 
-// Commands
 #[tauri::command]
 async fn list_devices(state: tauri::State<'_, AppState>) -> Result<Vec<DeviceDto>, String> {
     Ok(state.engine.devices().await.into_iter().map(DeviceDto::from).collect())
@@ -129,7 +128,7 @@ async fn mpris_players() -> Result<Vec<String>, String> {
             .output()
             .map_err(|e| e.to_string())?;
         let s = String::from_utf8_lossy(&out.stdout);
-        Ok(s.lines().map(|l| l.to_string()).filter(|l| !l.is_empty()).collect())
+        return Ok(s.lines().map(|l| l.to_string()).filter(|l| !l.is_empty()).collect());
     }
     #[cfg(not(target_os = "linux"))]
     {
@@ -250,9 +249,9 @@ pub fn run() {
         let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
         let menu = Menu::with_items(app, &[&show, &hide, &quit])?;
 
-        let _tray = tauri::tray::TrayIconBuilder::new()
+        let _tray = TrayIconBuilder::new()
             .icon(app.default_window_icon().cloned().unwrap_or_else(|| {
-                tauri::image::Image::from_bytes(include_bytes!("../icons/32x32.png")).unwrap()
+                Image::from_bytes(include_bytes!("../icons/32x32.png")).unwrap()
             }))
             .menu(&menu)
             .show_menu_on_left_click(true)
@@ -274,9 +273,9 @@ pub fn run() {
                 _ => {}
             })
             .on_tray_icon_event(|tray, event| {
-                if let tauri::tray::TrayIconEvent::Click {
-                    button: tauri::tray::MouseButton::Left,
-                    button_state: tauri::tray::MouseButtonState::Up,
+                if let TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Up,
                     ..
                 } = event
                 {
