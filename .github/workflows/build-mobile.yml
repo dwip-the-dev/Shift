@@ -17,27 +17,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Install Android SDK
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y openjdk-17-jdk wget unzip
-          mkdir -p $HOME/android-sdk/cmdline-tools
-          cd /tmp
-          wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline.zip
-          unzip -q cmdline.zip -d $HOME/android-sdk/cmdline-tools
-          mv $HOME/android-sdk/cmdline-tools/cmdline-tools $HOME/android-sdk/cmdline-tools/latest
-          echo "ANDROID_HOME=$HOME/android-sdk" >> $GITHUB_ENV
-          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> $GITHUB_ENV
-          echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          echo "$HOME/android-sdk/platform-tools" >> $GITHUB_PATH
-      - name: Install SDK packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
       - run: cd mobile && bun install
-      - name: Build Android (EAS local)
-        run: cd mobile && bunx expo prebuild --platform android && cd android && ./gradlew assembleRelease
+      - name: Type check
+        run: cd mobile && bunx tsc --noEmit
+      - name: Export (web)
+        run: cd mobile && bunx expo export --platform web
       - uses: actions/upload-artifact@v4
         with:
-          name: shift-mobile-android
-          path: mobile/android/app/build/outputs/**/*.apk
+          name: shift-mobile-web
+          path: mobile/dist/**/*
