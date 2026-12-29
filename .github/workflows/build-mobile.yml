@@ -13,19 +13,17 @@ jobs:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
+          bun-version: latest
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - uses: android-actions/setup-android@v3
-      - run: npm ci
+      - run: cd mobile && bun install
       - name: Build Android (EAS local)
-        run: npx expo prebuild --platform android && cd android && ./gradlew assembleRelease
+        run: cd mobile && bunx expo prebuild --platform android && cd android && ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: shift-mobile-android
