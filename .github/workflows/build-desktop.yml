@@ -38,7 +38,7 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run tauri build -- --target ${{ matrix.target }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shift-desktop-${{ matrix.target }}
           path: src-tauri/target/${{ matrix.target }}/release/bundle/**/*

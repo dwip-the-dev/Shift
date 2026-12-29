@@ -46,7 +46,7 @@ jobs:
         run: npm run tauri android init
       - name: Build APK
         run: npm run tauri android build -- --apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shift-android
           path: src-tauri/gen/android/app/build/outputs/**/*.apk
