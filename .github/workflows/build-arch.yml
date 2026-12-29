@@ -1,0 +1,27 @@
+name: Build Desktop (Arch)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-arch:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed base-devel webkit2gtk-4.1 libappindicator-gtk3 librsvg patchelf alsa-lib gtk3 glib2 pkgconf nodejs npm rustup
+          rustup default stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build
+        run: npm run tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shift-arch
+          path: src-tauri/target/release/bundle/**/*

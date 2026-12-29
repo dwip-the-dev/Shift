@@ -28,10 +28,32 @@ shift/
 ## Building
 
 ### Desktop (Linux) — local
+
+Install system dependencies first:
+
+**Ubuntu / Debian**
+```bash
+sudo apt-get update
+sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libglib2.0-dev libgtk-3-dev pkg-config
+```
+
+**Arch / CachyOS / Manjaro**
+```bash
+sudo pacman -S --needed webkit2gtk-4.1 libappindicator-gtk3 librsvg patchelf alsa-lib gtk3 glib2 pkgconf
+```
+
+**Fedora**
+```bash
+sudo dnf install webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel patchelf alsa-lib-devel gtk3-devel glib2-devel pkgconfig
+```
+
+Then build:
 ```bash
 npm ci
 npm run tauri build
 ```
+
+Prebuilt bundles (`.deb`, `.rpm`, `.AppImage`) are produced by CI and attached to releases. The `.AppImage` runs on most distros without installation.
 The PC used for development has a modest CPU (Pentium G4400, 2 cores). Local builds work but are slow; prefer CI for release builds.
 
 ### Mobile
