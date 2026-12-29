@@ -17,6 +17,7 @@ export const api = {
   mprisPlayers: () => invoke<string[]>("mpris_players"),
   mprisControl: (player: string, action: string) => invoke<void>("mpris_control", { player, action }),
   mprisNowPlaying: (player: string) => invoke<[string, string, boolean]>("mpris_now_playing", { player }),
+  ringDevice: (name: string) => invoke<void>("ring_device", { name }),
   saveSetting: (key: string, value: any) => invoke<void>("save_setting", { key, value }),
   loadSetting: (key: string) => invoke<any>("load_setting", { key }),
 };

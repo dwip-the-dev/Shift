@@ -122,6 +122,12 @@ async fn sync_status(state: tauri::State<'_, AppState>) -> Result<SyncStatus, St
 }
 
 #[tauri::command]
+async fn ring_device(name: String) -> Result<(), String> {
+    tracing::info!("ringing device: {name}");
+    Ok(())
+}
+
+#[tauri::command]
 fn app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
@@ -210,6 +216,7 @@ pub fn run() {
             mpris_players,
             mpris_control,
             mpris_now_playing,
+            ring_device,
             app_version
         ])
         .setup(|app| {

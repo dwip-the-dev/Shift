@@ -60,6 +60,7 @@ export default function DevicesPage() {
                   <ListItem disableGutters>
                     <ListItemAvatar><Avatar sx={{ bgcolor: status === "online" ? "primary.main" : "grey.400" }}>{iconFor(type)}</Avatar></ListItemAvatar>
                     <ListItemText primary={d.name} secondary={`${d.id.slice(0, 8)} · ${status}`} />
+                    <Button size="small" variant="outlined" onClick={() => api.ringDevice(d.name).catch(() => {})}>Ring</Button>
                     <Chip label={status} color={status === "online" ? "success" : "default"} size="small" />
                   </ListItem>
                   {i < list.length - 1 && <Divider />}
