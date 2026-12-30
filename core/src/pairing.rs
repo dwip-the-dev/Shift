@@ -1,4 +1,5 @@
 use rand::Rng;
+use rand::RngExt;
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -42,7 +43,7 @@ impl PairingSession {
 fn generate_code() -> String {
     let mut rng = rand::rng();
     (0..6)
-        .map(|_| rng.gen_range(0..10).to_string())
+        .map(|_| rng.random_range(0..10).to_string())
         .collect()
 }
 
