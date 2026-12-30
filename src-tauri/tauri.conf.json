@@ -6,7 +6,6 @@
   "build": {
     "devUrl": "http://localhost:1420",
     "beforeDevCommand": "npm run dev",
-
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../dist"
   },
@@ -19,15 +18,8 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost",
-      "assetProtocol": {
-        "enable": true,
-        "scope": [
-          "**"
-        ]
-      }
-    },
-    "withGlobalTauri": true
+      "csp": null
+    }
   },
   "bundle": {
     "active": true,
